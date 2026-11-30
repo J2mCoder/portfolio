@@ -1,8 +1,10 @@
 # Portfolio — Jean de Dieu Mbumba (J2mCoder)
 
+![Portfolio — Jean de Dieu Mbumba](screenshots/home.jpg)
+
 Portfolio personnel. Style épuré inspiré d'une colonne étroite, thème clair/sombre, pixel-grid, grain, CV téléchargeable, pages projets détaillées, menu mobile accessible.
 
-- **Live** : https://portofolio-nine-beryl-37.vercel.app *(protégé par Vercel Authentication sauf si désactivé)*
+- **Live** : https://j2mcoder-portofolio.vercel.app *(protégé par Vercel Authentication sauf si désactivé)*
 - **Dépôt** : https://github.com/J2mCoder/portofolio
 - **Profil GitHub** : https://github.com/J2mCoder *(dépôt `J2mCoder/J2mCoder`, inchangé)*
 - **Vercel** : projet `j2mcoder`

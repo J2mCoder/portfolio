@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ProjectCard } from "@/components/project-card";
 import { pageMetadata, siteDescription, siteTitle } from "@/lib/metadata";
-import { focusAreas, projects, site, stack } from "@/lib/site";
+import { featuredProjects, focusAreas, site, stack } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
     title: siteTitle,
     description: siteDescription,
@@ -127,7 +127,7 @@ export default function Home() {
           .
         </p>
         <ul className="grid gap-4">
-          {projects.slice(0, 3).map((project) => (<ProjectCard key={project.slug} project={project}/>))}
+          {featuredProjects.map((project) => (<ProjectCard key={project.slug} project={project}/>))}
         </ul>
         <div className="pt-1">
           <Link href="/projets" className="inline-flex h-10 items-center justify-center rounded-md border border-border px-4 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground">

@@ -12,7 +12,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ### Issue tracker
 
-GitHub issues on J2mCoder/portofolio, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+GitHub issues on J2mCoder/portfolio, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
 
 ### Domain docs
 

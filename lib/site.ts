@@ -1,3 +1,4 @@
+export const SITE_URL = "https://j2mcoder.vercel.app";
 export const site = {
     name: "Jean de Dieu Mbumba",
     handle: "J2mCoder",

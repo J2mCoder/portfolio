@@ -1,10 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { projects, site } from "@/lib/site";
+import { projects, SITE_URL, site } from "@/lib/site";
 import { ProjectCard } from "@/components/project-card";
+const projectsTitle = `Projets — ${site.name}`;
+const projectsDescription = `Tous mes projets : ${projects.map((p) => p.name).join(", ")}.`;
 export const metadata: Metadata = {
-    title: `Projets — ${site.name}`,
-    description: `Tous mes projets : ${projects.map((p) => p.name).join(", ")}.`,
+    title: projectsTitle,
+    description: projectsDescription,
+    alternates: { canonical: "/projets" },
+    openGraph: {
+        title: projectsTitle,
+        description: projectsDescription,
+        type: "website",
+        locale: "fr_FR",
+        url: `${SITE_URL}/projets`,
+    },
 };
 export default function ProjectsPage() {
     return (<div className="mx-auto flex w-full max-w-2xl flex-col gap-8 px-4 py-8">

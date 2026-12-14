@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { projects, SITE_URL, site } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
+import { projects, site } from "@/lib/site";
 const tagClass = "rounded-md border border-border bg-muted px-2 py-0.5 font-mono text-xs text-muted-foreground";
 const externalLinkClass = "font-mono text-sm text-primary hover:underline underline-offset-4";
 export function generateStaticParams() {
@@ -16,19 +17,11 @@ export async function generateMetadata({ params, }: {
     const project = projects.find((p) => p.slug === slug);
     if (!project)
         return {};
-    const title = `${project.name} — Projet | ${site.name}`;
-    return {
-        title,
+    return pageMetadata({
+        title: `${project.name} — Projet | ${site.name}`,
         description: project.description,
-        alternates: { canonical: `/projets/${project.slug}` },
-        openGraph: {
-            title,
-            description: project.description,
-            type: "website",
-            locale: "fr_FR",
-            url: `${SITE_URL}/projets/${project.slug}`,
-        },
-    };
+        path: `/projets/${project.slug}`,
+    });
 }
 export default async function ProjectPage({ params, }: {
     params: Promise<{

@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { GlobalLoader } from "@/components/global-loader";
+import { ogImage, siteDescription, siteTitle } from "@/lib/metadata";
 import { SITE_URL, site } from "@/lib/site";
 import "./globals.css";
 const geistSans = Geist({
@@ -15,15 +16,23 @@ const geistMono = Geist_Mono({
 });
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
-    title: `${site.name} — ${site.role} | ${site.handle}`,
-    description: `${site.role} (focus ${site.focus}). ${site.bio} ${site.location}.`,
+    title: siteTitle,
+    description: siteDescription,
     authors: [{ name: site.name }],
     openGraph: {
-        title: `${site.name} — ${site.role}`,
-        description: site.bio,
+        title: siteTitle,
+        description: siteDescription,
         type: "website",
         locale: "fr_FR",
         url: SITE_URL,
+        siteName: site.name,
+        images: [ogImage],
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: siteTitle,
+        description: siteDescription,
+        images: [{ url: ogImage.url, alt: ogImage.alt }],
     },
 };
 const themeScript = `(function(){try{var t=localStorage.getItem("theme")||"dark";document.documentElement.classList.toggle("dark",t==="dark");}catch(e){document.documentElement.classList.add("dark");}})();`;

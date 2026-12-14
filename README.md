@@ -1,6 +1,6 @@
 # Portfolio — Jean de Dieu Mbumba (J2mCoder)
 
-Portfolio personnel. Style épuré inspiré d'une colonne étroite, thème clair/sombre, pixel-grid, grain, CV téléchargeable, pages projets détaillées, menu mobile accessible.
+Portfolio personnel. Style épuré inspiré d'une colonne étroite, thème clair/sombre, grain, CV téléchargeable, pages projets détaillées, menu mobile accessible.
 
 - **Live** : https://j2mcoder.vercel.app *(protégé par Vercel Authentication sauf si désactivé)*
 - **Dépôt** : https://github.com/J2mCoder/portofolio
@@ -27,8 +27,7 @@ Portfolio personnel. Style épuré inspiré d'une colonne étroite, thème clair
 - `/cv.pdf` : route serveur `GET` → **PDF A4** (style B, photo embarquée, pagination, `sanitize`, `"use cache"`, `outputFileTracingIncludes`)
 - **Thème clair / sombre** (défaut sombre, `localStorage`, appliqué avant hydratation, `aria-pressed`)
 - **Menu mobile** hamburger accessible (focus trap, `Échap`, restitution focus, `aria-expanded`)
-- **Loader** : splash global CSS + `loading.tsx` (+ grille de pixels, `prefers-reduced-motion`)
-- **SEO** : `metadata`, `metadataBase`, `canonical`, `openGraph`, `twitter`, favicon = photo de profil
+- **SEO** : `metadata`, `metadataBase`, `canonical`, `openGraph`, `twitter`, `og.png` 1200×630, favicon = photo de profil
 - **Sécurité** : en-têtes (`nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`), liens externes `rel`, pas de secret, pas de XSS
 - **a11y** : `lang`, skip-link + `<main tabindex="-1">`, `role`/`aria-*`, `alt`, focus, `sr-only`, contraste, responsive
 
@@ -37,20 +36,18 @@ Portfolio personnel. Style épuré inspiré d'une colonne étroite, thème clair
 ```
 app/
   page.tsx            # accueil
-  layout.tsx          # racine, theme, header/footer, GlobalLoader, metadata
-  globals.css         # tokens Tailwind v4 + noise + loader
-  loading.tsx         # loading (App Router)
+  layout.tsx          # racine, theme, header/footer, metadata
+  globals.css         # tokens Tailwind v4 + noise
   icon.jpg            # favicon (photo de profil)
   cv/page.tsx         # /cv
-  cv/loading.tsx
   cv.pdf/route.ts     # /cv.pdf (PDF pdf-lib, use cache)
   projets/page.tsx    # /projets
-  projets/[slug]/     # page.tsx + loading.tsx
-  projets/loading.tsx
+  projets/[slug]/     # page.tsx
 components/           # site-header, site-footer, mobile-nav, theme-toggle,
-                      # global-loader, loader, project-card
-lib/                  # site.ts, cv.ts
+                      # project-card
+lib/                  # site.ts, cv.ts, metadata.ts
 public/avatar.jpg     # photo de profil
+public/og.png         # image de partage 1200×630
 next.config.ts        # cacheComponents, partialPrefetching, headers, outputFileTracingIncludes
 ```
 

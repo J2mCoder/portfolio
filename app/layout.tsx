@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { GlobalLoader } from "@/components/global-loader";
 import { ogImage, siteDescription, siteTitle } from "@/lib/metadata";
 import { SITE_URL, site } from "@/lib/site";
 import "./globals.css";
@@ -44,7 +43,6 @@ export default function RootLayout({ children, }: Readonly<{
         <script dangerouslySetInnerHTML={{ __html: themeScript }}/>
       </head>
       <body className="min-h-full">
-        <GlobalLoader />
         <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-card focus:px-4 focus:py-2 focus:text-card-foreground">
           Aller au contenu
         </a>

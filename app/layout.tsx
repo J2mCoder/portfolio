@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { GlobalLoader } from "@/components/global-loader";
-import { site } from "@/lib/site";
+import { SITE_URL, site } from "@/lib/site";
 import "./globals.css";
 const geistSans = Geist({
     variable: "--font-geist-sans",
@@ -13,23 +13,17 @@ const geistMono = Geist_Mono({
     variable: "--font-geist-mono",
     subsets: ["latin"],
 });
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined) ??
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined) ??
-  "http://localhost:3000";
 export const metadata: Metadata = {
-    metadataBase: new URL(siteUrl),
+    metadataBase: new URL(SITE_URL),
     title: `${site.name} — ${site.role} | ${site.handle}`,
     description: `${site.role} (focus ${site.focus}). ${site.bio} ${site.location}.`,
     authors: [{ name: site.name }],
-    alternates: { canonical: "/" },
     openGraph: {
         title: `${site.name} — ${site.role}`,
         description: site.bio,
         type: "website",
         locale: "fr_FR",
-        url: siteUrl,
+        url: SITE_URL,
     },
 };
 const themeScript = `(function(){try{var t=localStorage.getItem("theme")||"dark";document.documentElement.classList.toggle("dark",t==="dark");}catch(e){document.documentElement.classList.add("dark");}})();`;

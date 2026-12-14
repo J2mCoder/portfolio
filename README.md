@@ -67,19 +67,14 @@ npx tsc --noEmit
 
 ## Variables d'environnement
 
-| Nom | Rôle | Notes |
-| --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | base absolue `metadataBase` / `canonical` / `og:url` | publique, pas un secret ; **définir avant build** + redeploy |
-| `VERCEL_PROJECT_PRODUCTION_URL` | repli prod | auto Vercel |
-| `VERCEL_URL` | repli déploiement | auto Vercel |
+Aucune variable n'est requise. L'URL publique officielle est la constante `SITE_URL` de `lib/site.ts` ; `metadataBase`, `canonical` et `og:url` en dérivent.
 
-Repli final `http://localhost:3000`. Si domaine custom : mettre l'URL finale + redeploy.
+Pour changer de domaine : mettre à jour `SITE_URL`, puis redéployer.
 
 ## Déploiement (Vercel)
 
 ```bash
 vercel link
-vercel env add NEXT_PUBLIC_SITE_URL --environment production --value "https://ton-url.vercel.app" --yes
 vercel --prod --yes
 ```
 

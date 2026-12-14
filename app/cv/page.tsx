@@ -2,9 +2,20 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { cv } from "@/lib/cv";
+import { SITE_URL } from "@/lib/site";
+const cvTitle = `CV — ${cv.name}`;
+const cvDescription = `Curriculum vitae de ${cv.name}, ${cv.title}.`;
 export const metadata: Metadata = {
-    title: `CV — ${cv.name}`,
-    description: `Curriculum vitae de ${cv.name}, ${cv.title}.`,
+    title: cvTitle,
+    description: cvDescription,
+    alternates: { canonical: "/cv" },
+    openGraph: {
+        title: cvTitle,
+        description: cvDescription,
+        type: "website",
+        locale: "fr_FR",
+        url: `${SITE_URL}/cv`,
+    },
 };
 const sectionHeading = "font-pixel text-sm font-normal tracking-tight text-foreground md:text-base";
 const tagClass = "rounded-md border border-border bg-muted px-2 py-0.5 font-mono text-xs text-muted-foreground";

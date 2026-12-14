@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ProjectCard } from "@/components/project-card";
+import { pageMetadata, siteDescription, siteTitle } from "@/lib/metadata";
 import { focusAreas, projects, site, stack } from "@/lib/site";
-export const metadata: Metadata = {
-    alternates: { canonical: "/" },
-};
+export const metadata: Metadata = pageMetadata({
+    title: siteTitle,
+    description: siteDescription,
+    path: "/",
+});
 const sectionClass = "flex flex-col gap-4";
 const headingClass = "font-pixel text-2xl font-normal tracking-tight md:text-3xl";
 const cardClass = "rounded-md border border-border bg-card p-4 transition-colors";

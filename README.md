@@ -20,7 +20,7 @@ Portfolio personnel. Style épuré inspiré d'une colonne étroite, thème clair
 
 ## Fonctionnalités
 
-- `/` accueil : hero (photo cliquable), À propos, stack, **projets** (3 + « Voir plus »), contact
+- `/` accueil : hero (photo cliquable), À propos, stack, **projets** sélectionnés (`featured`) + « Voir plus », contact
 - `/projets` : tous les projets
 - `/projets/[slug]` : **page projet détaillée** (faits issus des README, rien d'inventé), `generateStaticParams`, `generateMetadata`, `notFound`
 - `/cv` : **CV** (style barre latérale sombre + photo), bouton **Télécharger le CV (PDF)**
@@ -85,7 +85,7 @@ ou pousser sur `main` (intégration Git). `outputFileTracingIncludes` embarque `
 
 ## Crédits
 
-Contenu issu de ton profil GitHub. Projets listés réels (dépôt privé TKS noté, projets archivés marqués). Pas de CMS ni base de données.
+Contenu issu de ton profil GitHub. Projets listés réels (dépôt privé TKS noté). Pas de CMS ni base de données.
 
 ## Licence
 

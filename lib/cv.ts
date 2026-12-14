@@ -1,4 +1,4 @@
-import { projects, site, stack } from "@/lib/site";
+import { featuredProjects, site, stack } from "@/lib/site";
 export const cv = {
     name: site.name,
     title: `${site.role} · ${site.focus}`,
@@ -14,7 +14,7 @@ export const cv = {
             description: "Systèmes backend : APIs, authentification, modèles de données et interfaces construites par-dessus. Applications propulsées par l'IA.",
         },
     ],
-    projects: projects.map((p) => ({
+    projects: featuredProjects.map((p) => ({
         name: p.name,
         description: p.description,
         tags: p.tags,

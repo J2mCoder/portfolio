@@ -94,8 +94,28 @@ export type Project = {
     features?: string[];
     context?: string;
     docsHref?: string;
+    featured?: boolean;
 };
 export const projects: Project[] = [
+    {
+        slug: "tks-solution",
+        name: "TKS Solution",
+        description: "Plateforme multi-rôles pour la gestion de comptes clients et la tarification opérateurs mobiles en RDC. Onboarding et vérification d'identité, accès par rôles (administrateurs, agents, clients), authentification à deux facteurs, taux de change USD/CDF, tarification airtime et catalogue de forfaits Internet. Construite avec Next.js, PostgreSQL, Drizzle ORM et Better Auth.",
+        tags: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "Better Auth", "Tailwind CSS"],
+        links: [],
+        note: "Dépôt privé · développement actif",
+        context: "Plateforme multi-rôles de gestion de comptes clients et de tarification opérateurs mobiles en République Démocratique du Congo.",
+        features: [
+            "Onboarding client et vérification d'identité",
+            "Accès par rôles : administrateurs, agents, clients",
+            "Authentification à deux facteurs",
+            "Taux de change USD/CDF",
+            "Tarification airtime",
+            "Catalogue de forfaits Internet",
+            "Gestion de comptes clients multi-rôles",
+        ],
+        featured: true,
+    },
     {
         slug: "async-express-error",
         name: "async-express-error",
@@ -118,24 +138,7 @@ export const projects: Project[] = [
             "CI/CD GitHub Actions : tests, lint, build sur chaque PR/push ; publication automatique sur npm et release GitHub via tag",
             "Licence MIT",
         ],
-    },
-    {
-        slug: "tks-solution",
-        name: "TKS Solution",
-        description: "Plateforme multi-rôles pour la gestion de comptes clients et la tarification opérateurs mobiles en RDC. Onboarding et vérification d'identité, accès par rôles (administrateurs, agents, clients), authentification à deux facteurs, taux de change USD/CDF, tarification airtime et catalogue de forfaits Internet. Construite avec Next.js, PostgreSQL, Drizzle ORM et Better Auth.",
-        tags: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "Better Auth", "Tailwind CSS"],
-        links: [],
-        note: "Dépôt privé · développement actif",
-        context: "Plateforme multi-rôles de gestion de comptes clients et de tarification opérateurs mobiles en République Démocratique du Congo.",
-        features: [
-            "Onboarding client et vérification d'identité",
-            "Accès par rôles : administrateurs, agents, clients",
-            "Authentification à deux facteurs",
-            "Taux de change USD/CDF",
-            "Tarification airtime",
-            "Catalogue de forfaits Internet",
-            "Gestion de comptes clients multi-rôles",
-        ],
+        featured: true,
     },
     {
         slug: "horizonwork",
@@ -144,23 +147,13 @@ export const projects: Project[] = [
         tags: ["JavaScript", "MIT"],
         links: [
             { label: "Dépôt GitHub", href: "https://github.com/J2mCoder/horizonwork" },
-            { label: "Voir l'application", href: "https://horizonworks.vercel.app" },
         ],
         context: "Application de gestion de projets pour équipes et professionnels.",
         features: [
             "Plateforme collaborative",
             "Planifier, suivre et organiser les tâches",
-            "Application déployée (horizonworks.vercel.app)",
             "Dépôt public sous licence MIT",
         ],
     },
-    {
-        slug: "etranscript",
-        name: "etranscript",
-        description: "Projet personnel archivé. Consulte le dépôt pour plus de détails.",
-        tags: ["SCSS"],
-        links: [{ label: "Dépôt GitHub", href: "https://github.com/J2mCoder/etranscript" }],
-        note: "Archivé",
-        features: ["Projet personnel archivé — voir le dépôt GitHub pour le détail."],
-    },
 ];
+export const featuredProjects = projects.filter((project) => project.featured);

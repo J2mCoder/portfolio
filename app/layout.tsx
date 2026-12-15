@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import type { Viewport } from "next";
+import { PwaLifecycle } from "@/components/pwa-lifecycle";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ogImage, siteDescription, siteTitle } from "@/lib/metadata";
 import { SITE_URL, site } from "@/lib/site";
+import { appleSplashScreens } from "@/lib/apple-splash";
 import "./globals.css";
 const geistSans = Geist({
     variable: "--font-geist-sans",
@@ -18,6 +21,17 @@ export const metadata: Metadata = {
     title: siteTitle,
     description: siteDescription,
     authors: [{ name: site.name }],
+    appleWebApp: {
+        capable: true,
+        title: site.handle,
+        // `default` would draw a white status bar above a #1c1c1c page; `black`
+        // keeps white glyphs on a bar that blends into the header.
+        statusBarStyle: "black",
+        startupImage: appleSplashScreens,
+    },
+    // Next 16 only emits the standard `mobile-web-app-capable`; older iOS
+    // versions still look for the Apple-prefixed tag to drop the browser chrome.
+    other: { "apple-mobile-web-app-capable": "yes" },
     openGraph: {
         title: siteTitle,
         description: siteDescription,
@@ -33,6 +47,12 @@ export const metadata: Metadata = {
         description: siteDescription,
         images: [{ url: ogImage.url, alt: ogImage.alt }],
     },
+};
+export const viewport: Viewport = {
+    width: "device-width",
+    initialScale: 1,
+    viewportFit: "cover",
+    themeColor: "#1c1c1c",
 };
 const themeScript = `(function(){try{var t=localStorage.getItem("theme")||"dark";document.documentElement.classList.toggle("dark",t==="dark");}catch(e){document.documentElement.classList.add("dark");}})();`;
 export default function RootLayout({ children, }: Readonly<{
@@ -53,6 +73,7 @@ export default function RootLayout({ children, }: Readonly<{
           </main>
           <SiteFooter />
         </div>
+        <PwaLifecycle />
       </body>
     </html>);
 }

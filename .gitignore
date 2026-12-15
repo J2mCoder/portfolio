@@ -41,5 +41,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# service worker (built from lib/sw.ts after `next build`)
+/public/sw.js
+
 .vercel
 .env*

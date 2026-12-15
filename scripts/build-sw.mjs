@@ -36,25 +36,37 @@ const revision = async (file) =>
 const sizeOf = async (file) => (await stat(file)).size;
 
 /**
- * Every prerendered page becomes an offline document. Reading the build output
- * rather than a hand-kept list means a new page is covered the day it ships;
- * the count check fails loudly if Next.js changes where it writes HTML.
+ * Every prerendered page becomes an offline document. The prerender manifest,
+ * not the HTML layout, is the source of truth: with an adapter (Vercel), Next.js
+ * writes the HTML under hashed names and not in `.next/server/app`, but the
+ * manifest keeps the public URL of every prerender in both layouts.
  */
-const SERVER_APP = join(ROOT, ".next", "server", "app");
-const documents = (await walk(SERVER_APP))
-    .filter((file) => file.endsWith(".html"))
-    .map((file) => posix(relative(SERVER_APP, file)))
-    .filter((file) => !file.startsWith("_") && !file.startsWith("404"))
-    // `[slug].html` is the PPR shell for a route template, not a real URL.
-    .filter((file) => !file.includes("["))
-    .map((file) => (file === "index.html" ? "/" : `/${file.slice(0, -".html".length)}`))
+const MANIFEST = join(ROOT, ".next", "prerender-manifest.json");
+let prerenderManifest;
+try {
+    prerenderManifest = JSON.parse(await readFile(MANIFEST, "utf8"));
+} catch (error) {
+    throw new Error(
+        `Unable to read ${posix(relative(ROOT, MANIFEST))}. ` +
+            "`next build` must complete before the service worker is assembled.",
+        { cause: error },
+    );
+}
+
+const documents = Object.entries(prerenderManifest.routes)
+    .filter(([route, meta]) => meta.routeType === "page" && !route.startsWith("/_"))
+    .map(([route]) => route)
     .sort();
 
 if (documents.length < 6) {
     throw new Error(
-        `Only ${documents.length} prerendered pages found in .next/server/app. ` +
+        `Only ${documents.length} prerendered pages found in .next/prerender-manifest.json. ` +
             "Offline navigation would be incomplete; check the build output layout.",
     );
+}
+
+if (!prerenderManifest.routes["/cv.pdf"]) {
+    throw new Error("/cv.pdf is no longer prerendered; the offline CV would be missing.");
 }
 
 // Pre-rendered documents get a revision that changes on every build, so a new
@@ -95,11 +107,8 @@ for (const entry of unique) {
     const file = entry.url.startsWith("/_next/")
         ? join(ROOT, ".next", entry.url.slice("/_next".length))
         : join(ROOT, "public", entry.url.slice(1));
-    try {
-        bytes += await sizeOf(file);
-    } catch {
-        /* documents and /cv.pdf are rendered, not stored on disk */
-    }
+    const info = await stat(file).catch(() => null);
+    if (info?.isFile()) bytes += info.size;
 }
 
 await esbuild.build({

@@ -16,6 +16,23 @@ Serveur coupé après une première visite complète :
 | `/inexistant` | repli sur `/offline`, URL conservée |
 | Lighthouse (accueil) | accessibilité 100, bonnes pratiques 100, SEO 100 |
 
+## Vérifié en production (Chromium, HTTPS, réseau coupé)
+
+Déploiement du commit `97a0062`, après activation du worker, avec le réseau du
+navigateur réellement coupé (`context.setOffline(true)`) :
+
+| Vérification | Résultat |
+| --- | --- |
+| `/sw.js` | 200, `no-store`, CSP restreinte, 42 513 octets |
+| Précache | 39 entrées pour `https://j2mcoder.vercel.app` |
+| `/`, `/cv`, `/projets`, `/projets/tks-solution`, `/offline` | 200, polices chargées |
+| `/cv.pdf` avec `Range: bytes=0-49` | 206, `bytes 0-49/24846` |
+| `/inconnu` | repli sur `/offline`, URL conservée |
+| Navigation hors ligne | projet puis CV, retour arrière : OK |
+
+Le navigateur journalise l'échec des prefetchs RSC et du manifeste hors ligne ;
+aucune page n'est affectée.
+
 Ce que Chromium **ne** prouve pas : le comportement de Safari sur iOS. Les points
 ci-dessous doivent être faits sur un appareil physique.
 

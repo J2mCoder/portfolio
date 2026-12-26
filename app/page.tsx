@@ -34,42 +34,44 @@ export default function Home() {
     return (<div className="mx-auto flex w-full max-w-2xl flex-col gap-12 px-4 py-8 lg:gap-16">
       
       <section id="accueil" className={sectionClass} aria-labelledby="hero-title">
-        <div className="flex flex-col-reverse items-start gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-col gap-4">
-            <p className="font-mono text-sm text-muted-foreground">
-              {site.role} · {site.focus}
-            </p>
-            <h1 id="hero-title" className="font-pixel text-4xl font-normal tracking-tight md:text-5xl">
-              {site.name}
-            </h1>
-            <p className="max-w-2xl text-lg text-muted-foreground">
-              {site.bio}
-            </p>
-            <p className="font-mono text-sm text-muted-foreground">
-              <span aria-hidden="true">📍</span> {site.location}
-              <span className="px-2 text-border">•</span>
-              Chez {site.company}
-              <span className="px-2 text-border">•</span>
-              @{site.handle}
-            </p>
-            <div className="flex flex-col gap-3 pt-2 sm:flex-row">
-              <a href="#projets" className={`${ctaClass} bg-primary text-primary-foreground hover:bg-primary/90`}>
-                Voir mes projets
-                <ArrowIcon />
-              </a>
-              <a href={site.links.github} target="_blank" rel="noopener noreferrer" className={`${ctaClass} border border-border hover:bg-accent hover:text-accent-foreground`}>
-                <GitHubIcon />
-                GitHub
-              </a>
-              <a href={`mailto:${site.email}`} className={`${ctaClass} border border-border hover:bg-accent hover:text-accent-foreground`}>
-                <MailIcon />
-                Contact
-              </a>
+        <div className="flex flex-col gap-6">
+          <div className="flex flex-col items-start gap-4 min-[360px]:flex-row min-[360px]:items-center sm:gap-6">
+            <a href="/avatar.jpg" target="_blank" rel="noopener noreferrer" aria-label={`Voir la photo de profil de ${site.name}`} className="group shrink-0 rounded-full outline-offset-4">
+              <Image src="/avatar.jpg" alt={`Photo de profil de ${site.name}`} width={112} height={112} priority className="size-20 rounded-full border border-border object-cover transition-transform group-hover:scale-105 sm:size-24 lg:size-28"/>
+            </a>
+            <div className="flex min-w-0 flex-col gap-2">
+              <h1 id="hero-title" className="font-name text-4xl leading-[1.25] tracking-tight text-balance sm:text-5xl">
+                {site.name}
+              </h1>
+              <p className="font-mono text-xs text-muted-foreground sm:text-sm">
+                {site.role} · {site.focus}
+              </p>
             </div>
           </div>
-          <a href="/avatar.jpg" target="_blank" rel="noopener noreferrer" aria-label={`Voir la photo de profil de ${site.name}`} className="group shrink-0 rounded-full outline-offset-4">
-            <Image src="/avatar.jpg" alt={`Photo de profil de ${site.name}`} width={96} height={96} priority className="size-20 rounded-full border border-border transition-transform group-hover:scale-105 lg:size-24"/>
-          </a>
+          <p className="max-w-2xl text-lg text-muted-foreground">
+            {site.bio}
+          </p>
+          <p className="font-mono text-sm text-muted-foreground">
+            <span aria-hidden="true">📍</span> {site.location}
+            <span className="px-2 text-border">•</span>
+            Chez {site.company}
+            <span className="px-2 text-border">•</span>
+            @{site.handle}
+          </p>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <a href="#projets" className={`${ctaClass} bg-primary text-primary-foreground hover:bg-primary/90`}>
+              Voir mes projets
+              <ArrowIcon />
+            </a>
+            <a href={site.links.github} target="_blank" rel="noopener noreferrer" className={`${ctaClass} border border-border hover:bg-accent hover:text-accent-foreground`}>
+              <GitHubIcon />
+              GitHub
+            </a>
+            <a href={`mailto:${site.email}`} className={`${ctaClass} border border-border hover:bg-accent hover:text-accent-foreground`}>
+              <MailIcon />
+              Contact
+            </a>
+          </div>
         </div>
       </section>
 

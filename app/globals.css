@@ -93,6 +93,11 @@
   }
 }
 
+.font-name {
+  font-family: var(--font-name-src), "Segoe Script", cursive;
+  font-weight: 700;
+}
+
 .font-pixel {
   font-family: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Consolas,
     "Liberation Mono", monospace;

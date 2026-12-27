@@ -34,16 +34,16 @@ export default function Home() {
     return (<div className="mx-auto flex w-full max-w-2xl flex-col gap-12 px-4 py-8 lg:gap-16">
       
       <section id="accueil" className={sectionClass} aria-labelledby="hero-title">
-        <div className="flex flex-col gap-6">
-          <div className="flex flex-col items-start gap-4 min-[360px]:flex-row min-[360px]:items-center sm:gap-6">
+        <div className="@container flex flex-col gap-6">
+          <div className="flex items-center gap-[clamp(0.625rem,4cqw,1.5rem)]">
             <a href="/avatar.jpg" target="_blank" rel="noopener noreferrer" aria-label={`Voir la photo de profil de ${site.name}`} className="group shrink-0 rounded-full outline-offset-4">
-              <Image src="/avatar.jpg" alt={`Photo de profil de ${site.name}`} width={112} height={112} priority className="size-20 rounded-full border border-border object-cover transition-transform group-hover:scale-105 sm:size-24 lg:size-28"/>
+              <Image src="/avatar.jpg" alt={`Photo de profil de ${site.name}`} width={112} height={112} priority className="aspect-square h-auto w-[clamp(3.5rem,27cqw,7rem)] rounded-full border border-border object-cover transition-transform group-hover:scale-105"/>
             </a>
-            <div className="flex min-w-0 flex-col gap-2">
-              <h1 id="hero-title" className="font-name text-4xl leading-[1.25] tracking-tight text-balance sm:text-5xl">
+            <div className="flex min-w-0 flex-col gap-1.5">
+              <h1 id="hero-title" className="font-name text-[clamp(1.1rem,8.2cqw,3rem)] leading-[1.1] tracking-tight text-balance">
                 {site.name}
               </h1>
-              <p className="font-mono text-xs text-muted-foreground sm:text-sm">
+              <p className="font-mono text-[clamp(0.6rem,3cqw,0.875rem)] leading-[1.4] text-muted-foreground">
                 {site.role} · {site.focus}
               </p>
             </div>
